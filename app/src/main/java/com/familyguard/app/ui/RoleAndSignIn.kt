@@ -65,7 +65,7 @@ fun SignInScreen(role: Role, onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     val auth = FirebaseAuth.getInstance()
 
-    fun run(block: suspend () -> Unit) {
+    fun submit(block: suspend () -> Unit) {
         busy = true; error = null
         scope.launch {
             try { block() } catch (e: Exception) { error = e.message } finally { busy = false }
@@ -96,13 +96,13 @@ fun SignInScreen(role: Role, onBack: () -> Unit) {
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             enabled = !busy && email.isNotEmpty() && password.length >= 6,
-            onClick = { run { auth.signInWithEmailAndPassword(email, password).await() } },
+            onClick = { submit { auth.signInWithEmailAndPassword(email, password).await() } },
             modifier = Modifier.fillMaxWidth()
         ) { Text("Sign in") }
         if (role == Role.PARENT) {
             OutlinedButton(
                 enabled = !busy && email.isNotEmpty() && password.length >= 6,
-                onClick = { run { auth.createUserWithEmailAndPassword(email, password).await() } },
+                onClick = { submit { auth.createUserWithEmailAndPassword(email, password).await() } },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Create family account") }
         }

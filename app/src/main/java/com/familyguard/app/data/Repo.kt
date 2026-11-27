@@ -103,7 +103,7 @@ object Repo {
 
     fun devicesFlow(uid: String): Flow<List<DeviceInfo>> = callbackFlow {
         val reg = devices(uid).addSnapshotListener { snap, _ ->
-            if (snap != null) trySend(snap.documents.map(DeviceInfo::from).sortedBy { it.name })
+            if (snap != null) trySend(snap.documents.map { DeviceInfo.from(it) }.sortedBy { it.name })
         }
         awaitClose { reg.remove() }
     }
