@@ -36,7 +36,7 @@ The managed person always knows the device is managed:
 
 ### 1. Firebase (once, ~10 minutes)
 1. Create a project at <https://console.firebase.google.com>.
-2. Add an **Android app** with package name `com.familyguard.app`. Download `google-services.json` into `app/`.
+2. Add an **Android app** with package name `com.clusterguard.app`. Download `google-services.json` into `app/`.
 3. **Authentication** → Sign-in method → enable **Email/Password**.
 4. **Firestore Database** → create database → **Rules** tab → paste the contents of `firestore.rules` → Publish.
 
@@ -60,7 +60,7 @@ Device owner is what lets the app change system settings. Android allows it **on
 3. Run:
    ```bash
    adb install app-debug.apk
-   adb shell dpm set-device-owner com.familyguard.app/.admin.FamilyAdminReceiver
+   adb shell dpm set-device-owner com.clusterguard.app/com.familyguard.app.admin.FamilyAdminReceiver
    ```
 4. Now add the Google account and finish setting up the phone normally.
 
@@ -68,7 +68,7 @@ Device owner is what lets the app change system settings. Android allows it **on
 On a freshly reset phone, tap the welcome screen 6 times to open the QR provisioning scanner. Scan a QR code made from JSON like this:
 ```json
 {
-  "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.familyguard.app/.admin.FamilyAdminReceiver",
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.clusterguard.app/com.familyguard.app.admin.FamilyAdminReceiver",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://your-host/app-release.apk",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "<base64url SHA-256 of signing cert>",
   "android.app.extra.PROVISIONING_SKIP_ENCRYPTION": true

@@ -9,7 +9,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.familyguard.app"
+        applicationId = "com.clusterguard.app"
         minSdk = 28
         targetSdk = 34
         versionCode = 1

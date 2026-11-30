@@ -74,7 +74,7 @@ fun DeviceHome(uid: String) {
                     Text("Finish setup: make FamilyGuard the device owner", style = MaterialTheme.typography.titleMedium)
                     Text("Without this, Android only allows locking and locating. On a freshly reset phone (no Google account added yet) run from a computer:")
                     Text(
-                        "adb shell dpm set-device-owner com.familyguard.app/.admin.FamilyAdminReceiver",
+                        "adb shell dpm set-device-owner com.clusterguard.app/com.familyguard.app.admin.FamilyAdminReceiver",
                         fontFamily = FontFamily.Monospace
                     )
                     Text("See README for QR-code setup without a computer.")
