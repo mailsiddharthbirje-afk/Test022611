@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FamilyGuard</string>
+    <string name="assist_description">Lets your family admin tap and swipe on this phone during a remote-help session that you approved. It does nothing at any other time.</string>
 </resources>
